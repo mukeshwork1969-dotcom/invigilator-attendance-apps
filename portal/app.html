@@ -2,21 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#102F55"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#063D3B"><meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Hazri</title>
-  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-1024.png"><link rel="apple-touch-icon" href="icon-1024.png">
-  <style>html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#F6F7FA}#app{position:fixed;inset:0;display:block;width:100%;height:100%;height:100dvh;border:0;margin:0;padding:0;background:#F6F7FA}#setupError{display:none;box-sizing:border-box;padding:24px;color:#7f1d1d;font:16px/1.5 Arial,sans-serif}</style>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="hazri-512.png"><link rel="apple-touch-icon" href="hazri-512.png">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#F6F7FA}
+    #app{position:fixed;inset:0;display:block;width:100%;height:100%;height:100dvh;border:0;margin:0;padding:0;background:#F6F7FA}
+    #splash{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:28px;background:radial-gradient(ellipse at 50% 35%,#fff 0%,#F6F7FA 68%);opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
+    #splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .splash-content{width:min(100%,360px);display:flex;flex-direction:column;align-items:center;text-align:center}
+    .splash-logo{display:block;width:clamp(116px,34vw,156px);height:clamp(116px,34vw,156px);object-fit:contain;border-radius:28px;filter:drop-shadow(0 12px 22px rgba(15,35,60,.12))}
+    .splash-title{margin:24px 0 0;color:#063D3B;font:750 clamp(27px,7vw,34px)/1.15 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.045em}
+    .splash-caption{margin:11px 0 0;color:#78869A;font:500 13px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.025em}
+    #setupError{display:none;box-sizing:border-box;padding:24px;color:#7f1d1d;font:16px/1.5 Arial,sans-serif}
+    @media(prefers-reduced-motion:reduce){#splash{transition:none}}
+  </style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="Loading Hazri">
+  <div class="splash-content">
+    <img class="splash-logo" src="hazri-512.png" alt="">
+    <h1 class="splash-title">Hazri</h1>
+    <p class="splash-caption">Loading your workspace</p>
+  </div>
+</div>
 <iframe id="app" title="Hazri" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <div id="setupError" role="alert">App setup is incomplete. Please contact the administrator.</div>
 <script>
 const BASE_URL="https://script.google.com/macros/s/AKfycbx1WagvlnW5BLHEvUsa1IBa1na2In5rFKX3_20-dhM5-ALYkqm0zxfZJ8AHgZEiFLM/exec";
-const APP_PAGE="portal",frame=document.getElementById("app"),setupError=document.getElementById("setupError");
+const APP_PAGE="portal",frame=document.getElementById("app"),setupError=document.getElementById("setupError"),splash=document.getElementById("splash");
+function hideSplash(){splash.classList.add("is-hidden");window.setTimeout(()=>splash.remove(),350)}
 function startApp(){let url;try{url=new URL(BASE_URL)}catch(e){showSetupError();return}
 if(url.protocol!=="https:"||url.hostname!=="script.google.com"||!url.pathname.includes("/macros/s/")||!url.pathname.endsWith("/exec")){showSetupError();return}
 url.searchParams.set("page",APP_PAGE);url.searchParams.set("embed","1");frame.src=url.toString()}
-function showSetupError(){frame.style.display="none";setupError.style.display="block"}
+function showSetupError(){frame.style.display="none";setupError.style.display="block";hideSplash()}
+frame.addEventListener("load",hideSplash,{once:true});
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 startApp();
 </script></body></html>
