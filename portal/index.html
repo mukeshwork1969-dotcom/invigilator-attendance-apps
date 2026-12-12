@@ -25,19 +25,18 @@ footer{font-size:11px;color:#8491a3;margin-top:19px}
 <button id="install" type="button">Install Hazri <span aria-hidden="true">↓</span></button>
 <p class="hint" id="hint">Install once, then open Hazri from your phone's home screen.</p>
 <div id="help"></div>
-<a class="open" id="open" href="./app.html" style="display:none">Open Hazri</a>
 </section>
 <section class="steps"><strong>Quick installation</strong><p id="steps">Tap Install Hazri and confirm. After installation, find the app icon on your home screen. Open it to sign in.</p></section>
 <footer>Secure sign-in required · Internet connection required</footer>
 </main>
 <script>
-let deferredPrompt=null;const installButton=document.getElementById("install"),help=document.getElementById("help"),hint=document.getElementById("hint"),openLink=document.getElementById("open");
+let deferredPrompt=null;const installButton=document.getElementById("install"),help=document.getElementById("help"),hint=document.getElementById("hint");
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredPrompt=event;installButton.hidden=false;hint.textContent="Ready to install on this device."});
-window.addEventListener("appinstalled",()=>{installButton.textContent="Installed successfully";installButton.disabled=true;hint.textContent="Hazri is now on your home screen. Open it to sign in.";openLink.style.display="flex"});
+window.addEventListener("appinstalled",()=>{installButton.textContent="Installed successfully";installButton.disabled=true;hint.textContent="Installation complete. Open the app icon from your home screen."});
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
-if(isStandalone){installButton.style.display="none";hint.textContent="You're using the installed app.";openLink.style.display="flex"}
+if(isStandalone){installButton.style.display="none";hint.textContent="You are using the installed app."}
 installButton.addEventListener("click",async()=>{
  if(deferredPrompt){deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;deferredPrompt=null;if(choice&&choice.outcome==="accepted"){hint.textContent="Installation started. Follow the confirmation on your device."}return}
  help.style.display="block";
